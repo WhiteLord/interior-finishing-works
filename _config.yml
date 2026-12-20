@@ -7,6 +7,10 @@ lang: bg               # default language, served at /. English is served under 
 url: "https://example.github.io"
 baseurl: ""
 
+# `jekyll serve` port. Windows reserves 3944–4043 here (Hyper-V/WSL), so the default 4000 fails
+# with "Permission denied - bind(2)". Check with: netsh interface ipv4 show excludedportrange protocol=tcp
+port: 4567
+
 # ---------------------------------------------------------------------------
 # Feature flags
 # ---------------------------------------------------------------------------

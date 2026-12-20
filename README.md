@@ -8,10 +8,10 @@ The content and structure proposal (in Bulgarian) is in [SITE-PLAN.md](SITE-PLAN
 
 ```bash
 bundle install
-bundle exec jekyll serve --port 4567
+bundle exec jekyll serve
 ```
 
-Then open http://localhost:4567 (Bulgarian) or http://localhost:4567/en/ (English). Port 4000 works too unless Windows has reserved it.
+Then open http://localhost:4567 (Bulgarian) or http://localhost:4567/en/ (English). The port is set in `_config.yml` (`port: 4567`), because Windows reserves 4000 on this machine.
 
 ## Where to change what
 

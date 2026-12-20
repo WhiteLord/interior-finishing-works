@@ -1,0 +1,44 @@
+# Images of the 3D gallery (/3d-proekt/) and the drawings strip.
+# `image` is the file name in assets/images/ without .webp (a -800 copy must exist too, see _brand-source/build_images.py).
+# `room` is one of the filters in design_page.filters (kitchen, bath, bedroom, living, work, other).
+renders:
+  - { image: kitchen-overview,    room: kitchen, bg: "Кухня с трапезария – общ изглед",        en: "Kitchen with dining area – overview" }
+  - { image: kitchen-north,       room: kitchen, bg: "Кухня – северна стена с мивката",         en: "Kitchen – north wall with the sink" }
+  - { image: kitchen-from-living, room: kitchen, bg: "Кухнята, гледана от хола",                en: "The kitchen seen from the living room" }
+  - { image: bath-shower,         room: bath,    bg: "Баня с душ без корито и мраморни плочки", en: "Bathroom with walk-in shower and marble tiles" }
+  - { image: bath-vanity,         room: bath,    bg: "Баня – мивка, ниша с рафтове и WC",       en: "Bathroom – vanity, shelf niche and WC" }
+  - { image: bath-window,         room: bath,    bg: "Баня – изглед от прозореца",              en: "Bathroom – view from the window" }
+  - { image: bedroom-bed,         room: bedroom, bg: "Спалня – стена на леглото с подсветка",   en: "Bedroom – lit wall behind the bed" }
+  - { image: bedroom-vanity,      room: bedroom, bg: "Спалня – тоалетка и гардероб",            en: "Bedroom – dressing table and wardrobe" }
+  - { image: bedroom-closet,      room: bedroom, bg: "Дрешник по проект",                       en: "Walk-in closet to a design" }
+  - { image: kids-room,           room: bedroom, bg: "Детска стая",                             en: "Children's room" }
+  - { image: living-tv-wall,      room: living,  bg: "Хол с TV стена и ниши",                   en: "Living room with a TV wall and niches" }
+  - { image: living-dining,       room: living,  bg: "Трапезария – вечерно осветление",         en: "Dining area – evening lighting" }
+  - { image: living-from-door,    room: living,  bg: "Дневна – изглед от вратата",              en: "Living room – view from the door" }
+  - { image: hall-wardrobe,       room: living,  bg: "Гардероб в нишата на антрето",            en: "Wardrobe in the hallway niche" }
+  - { image: workshop-desks,      room: work,    bg: "Работилница – работни маси",              en: "Workshop – workbenches" }
+  - { image: workshop-room,       room: work,    bg: "Работилница – общ изглед",                en: "Workshop – overview" }
+  - { image: garage-aerial,       room: work,    bg: "Гараж с работилница – вариант на разпределението", en: "Garage with workshop – layout option" }
+  - { image: laundry,             room: other,   bg: "Перално помещение с шкафове",             en: "Laundry room with cabinets" }
+  - { image: office,              room: other,   bg: "Кабинет с библиотека",                    en: "Home office with bookshelves" }
+  - { image: stairs-led,          room: other,   bg: "Стълбище с LED линия",                    en: "Staircase with an LED line" }
+
+drawings:
+  - { image: draw-tiles-gf,          bg: "Схема на редене на плочки – партер, М 1:50",  en: "Tile layout plan – ground floor, 1:50" }
+  - { image: draw-cabinet-exploded,  bg: "Разглобен кухненски шкаф с разкрой и обков",  en: "Exploded kitchen cabinet with cut list and fittings" }
+  - { image: draw-wardrobe-exploded, bg: "Гардероб за антре – детайли",                 en: "Hallway wardrobe – parts" }
+  - { image: draw-tvwall-exploded,   bg: "TV стена – колона с ниши",                    en: "TV wall – column with niches" }
+  - { image: draw-kitchen-elevation, bg: "Разгъвка на кухнята – северна стена",         en: "Kitchen elevation – north wall" }
+  - { image: draw-stairs-led,        bg: "Стълбище – LED линия над цокъла",             en: "Staircase – LED line above the skirting" }
+
+# Real photos from finished jobs, shown first on /obekti/. Add entries as photos come in:
+#   - { image: obekt-banya-1, bg: "Баня, кв. Тракия – готово", en: "Bathroom – finished" }
+# Put the photo through build_images.py (PHOTOS) so EXIF/GPS is stripped.
+photos: []
+
+# Shell-stage photos used while `photos` is empty.
+site_photos:
+  - { image: photo-living-shell, bg: "Дневна – преди довършителните работи", en: "Living room – before finishing" }
+  - { image: photo-stairs-shell, bg: "Стълбище – преди облицовката",         en: "Staircase – before cladding" }
+  - { image: photo-wiring,       bg: "Коридор – трасета на кабелите по проекта", en: "Corridor – cable routes following the design" }
+  - { image: photo-materials,    bg: "Мостри на фронтове и плот",            en: "Front and worktop samples" }

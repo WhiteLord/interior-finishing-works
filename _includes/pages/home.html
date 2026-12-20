@@ -1,0 +1,142 @@
+{%- include i18n.html -%}
+{%- assign h = t.home -%}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ t.hero.eyebrow | replace: "%city%", city }}</p>
+      <h1 id="hero-title">{{ t.hero.title_1 }} <span class="accent">{{ t.hero.title_2 }}</span> {{ t.hero.title_3 }}</h1>
+      <p class="lead">{{ t.hero.lead }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="tel:{{ site.business.phone_link }}">{% include icon.html name="phone" %}{{ site.business.phone }}</a>
+        <a class="btn btn-ghost-light btn-lg" href="{{ site.data.navigation[1][lang] | relative_url }}">{{ t.hero.cta_3d }}{% include icon.html name="arrow" %}</a>
+      </div>
+      <ul class="hero-badges">
+        {% for b in t.hero.badges %}<li>{% include icon.html name="check" %}{{ b }}</li>{% endfor %}
+      </ul>
+    </div>
+    <figure class="hero-visual">
+      {%- comment -%} The render is "laid" tile by tile on load (see .tile-cover in style.css). {%- endcomment -%}
+      <div class="tile-stage">
+        {% assign hero_alt = h.steps[1].alt %}{% include img.html name="kitchen-overview" alt=hero_alt sizes="(min-width: 992px) 55vw, 100vw" eager=true w=1600 h=1100 %}
+        <div class="tile-cover" aria-hidden="true">{% for i in (1..12) %}<span style="--i:{{ i }}"></span>{% endfor %}</div>
+        <div class="dim dim-x" aria-hidden="true"><span>4 860</span></div>
+        <div class="dim dim-y" aria-hidden="true"><span>2 700</span></div>
+      </div>
+      <figcaption class="tag-3d">{{ t.common.render }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="strip" aria-label="{{ t.site.tagline }}">
+  <div class="wrap strip-grid">
+    {% for s in t.strip %}
+    <div class="strip-item"><span class="strip-value">{{ s.value }}</span><span class="strip-label">{{ s.label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{{ t.nav.services }}</p>
+      <h2 id="services-title">{{ h.services_title }}</h2>
+      <p>{{ h.services_lead }}</p>
+    </div>
+    {% include service-cards.html %}
+  </div>
+</section>
+
+<section class="section section-dark method" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="method-title">{{ h.method_title }}</h2>
+      <p>{{ h.method_lead }}</p>
+    </div>
+    <ol class="steps">
+      {% for s in h.steps %}
+      <li class="step">
+        <button type="button" class="step-media" data-zoom="{{ s.image }}" data-caption="{{ s.title | escape }}" aria-label="{{ t.common.enlarge }}: {{ s.title | escape }}">
+          {% include img.html name=s.image alt=s.alt sizes="(min-width: 992px) 25vw, (min-width: 640px) 50vw, 100vw" %}
+        </button>
+        <span class="step-num">0{{ forloop.index }}</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="compare-title">{{ h.compare_title }}</h2>
+      <p>{{ h.compare_lead }}</p>
+    </div>
+    <div class="compare-grid">
+      {% for c in h.compare %}
+      <figure class="compare-item">
+        <div class="compare" style="--pos:50%">
+          {% include img.html name=c.after alt=c.after_alt class="compare-after" sizes="(min-width: 992px) 50vw, 100vw" %}
+          <div class="compare-before">{% include img.html name=c.before alt=c.before_alt sizes="(min-width: 992px) 50vw, 100vw" %}</div>
+          <span class="compare-label compare-label-before">{{ t.common.before }}</span>
+          <span class="compare-label compare-label-after">{{ t.common.after }}</span>
+          <span class="compare-handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="{{ t.common.drag }}: {{ c.label }}">
+        </div>
+        <figcaption>{{ c.label }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft exploded" aria-labelledby="exploded-title">
+  <div class="wrap exploded-grid">
+    <div class="exploded-copy">
+      <p class="eyebrow">{{ t.common.drawing }}</p>
+      <h2 id="exploded-title">{{ h.exploded_title }}</h2>
+      <p>{{ h.exploded_lead }}</p>
+      <ul class="check-list">
+        {% for p in h.exploded_points %}<li>{% include icon.html name="check" %}{{ p }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="exploded-visual" data-state="assembled">
+      <div class="seg" role="group" aria-label="{{ h.exploded_title }}">
+        <button type="button" data-show="assembled" aria-pressed="true">{{ t.common.render }}</button>
+        <button type="button" data-show="exploded" aria-pressed="false">{{ t.common.drawing }}</button>
+      </div>
+      <button type="button" class="ex-frame ex-assembled" data-zoom="{{ h.exploded_render }}" data-caption="{{ h.exploded_render_alt | escape }}" aria-label="{{ t.common.enlarge }}">
+        {% include img.html name=h.exploded_render alt=h.exploded_render_alt sizes="(min-width: 992px) 55vw, 100vw" %}
+      </button>
+      <button type="button" class="ex-frame ex-exploded" data-zoom="{{ h.exploded_drawing }}" data-caption="{{ h.exploded_drawing_alt | escape }}" aria-label="{{ t.common.enlarge }}">
+        {% include img.html name=h.exploded_drawing alt=h.exploded_drawing_alt sizes="(min-width: 992px) 55vw, 100vw" w=1800 h=1272 %}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="rooms-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="rooms-title">{{ h.rooms_title }}</h2>
+      <p>{{ h.rooms_lead }}</p>
+    </div>
+    <div class="mosaic">
+      {% assign picks = "bedroom-bed,bath-vanity,living-tv-wall,bedroom-closet,workshop-desks,laundry" | split: "," %}
+      {% for name in picks %}
+        {% assign g = site.data.gallery.renders | where: "image", name | first %}
+        <button type="button" class="mosaic-item" data-zoom="{{ name }}" data-caption="{{ g[lang] | escape }}" data-group="rooms">
+          {% assign cap = g[lang] %}          {% include img.html name=name alt=cap sizes="(min-width: 992px) 33vw, 50vw" %}
+          <span class="mosaic-cap">{{ g[lang] }}</span>
+        </button>
+      {% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-dark" href="{{ site.data.navigation[1][lang] | relative_url }}">{{ t.common.see_3d }}{% include icon.html name="arrow" %}</a></p>
+  </div>
+</section>
+
+{% include pricing.html %}
+{% include faq.html %}
+{% include cta.html %}

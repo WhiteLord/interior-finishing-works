@@ -1,0 +1,37 @@
+{%- include i18n.html -%}
+{%- assign d = t.projects_page -%}
+{% include page-head.html h1=d.h1 lead=d.lead label=t.nav.projects %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head left"><h2>{{ d.photos_title }}</h2>
+      {% if site.data.gallery.photos.size == 0 %}<p>{{ d.photos_empty }}</p>{% endif %}
+    </div>
+    {% assign photos = site.data.gallery.photos %}
+    {% if photos.size == 0 %}{% assign photos = site.data.gallery.site_photos %}{% endif %}
+    <div class="gallery">
+      {% for g in photos %}
+      <button type="button" class="gallery-item" data-zoom="{{ g.image }}" data-caption="{{ g[lang] | escape }}" data-group="photos">
+        {% assign cap = g[lang] %}        {% include img.html name=g.image alt=cap sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" w=1600 h=1200 %}
+        <span class="mosaic-cap">{{ g[lang] }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="section-head left"><h2>{{ d.renders_title }}</h2></div>
+    <div class="gallery">
+      {% for g in site.data.gallery.renders %}
+      <button type="button" class="gallery-item" data-zoom="{{ g.image }}" data-caption="{{ g[lang] | escape }}" data-group="renders">
+        {% assign cap = g[lang] %}        {% include img.html name=g.image alt=cap sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" %}
+        <span class="mosaic-cap">{{ g[lang] }}</span>
+      </button>
+      {% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-dark" href="{{ site.data.navigation[1][lang] | relative_url }}">{{ t.common.see_3d }}{% include icon.html name="arrow" %}</a></p>
+  </div>
+</section>
+{% include cta.html %}

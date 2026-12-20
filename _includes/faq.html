@@ -1,0 +1,20 @@
+<section class="section faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <div class="section-head"><h2 id="faq-title">{{ t.home.faq_title }}</h2></div>
+    {% for f in t.home.faq %}
+    <details class="faq-item"{% if forloop.first %} open{% endif %}>
+      <summary>{{ f.q }}{% include icon.html name="plus" %}</summary>
+      <p>{{ f.a | replace: "%city%", city }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for f in t.home.faq %}
+    { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | replace: "%city%", city | jsonify }} } }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>

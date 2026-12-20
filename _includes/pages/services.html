@@ -1,0 +1,11 @@
+{%- include i18n.html -%}
+{%- assign d = t.services_page -%}
+{% include page-head.html h1=d.h1 lead=d.lead label=t.nav.services image="bath-shower" %}
+<section class="section">
+  <div class="wrap">
+    {% include service-cards.html %}
+  </div>
+</section>
+{% include pricing.html %}
+{% include faq.html %}
+{% include cta.html %}

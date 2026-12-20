@@ -1,0 +1,15 @@
+---
+permalink: /404.html
+ref: notfound
+section: notfound
+sitemap: false
+---
+{%- include i18n.html -%}
+<section class="section notfound">
+  <div class="wrap narrow center">
+    <div class="nf-tiles" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>
+    <h1>{{ t.notfound.title }}</h1>
+    <p class="lead">{{ t.notfound.text }}</p>
+    <p><a class="btn btn-accent" href="{{ '/' | relative_url }}">{{ t.notfound.back }}</a> <a class="btn btn-outline" href="{{ '/en/' | relative_url }}">English</a></p>
+  </div>
+</section>

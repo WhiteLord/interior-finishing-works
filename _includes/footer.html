@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="grout-band" aria-hidden="true"></div>
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-light" href="{{ prefix | append: '/' | relative_url }}">{% include logo.html %}<span class="brand-text"><span class="brand-name">{{ t.site.brand }}</span><span class="brand-sub">{{ t.site.brand_sub }}</span></span></a>
+      <p class="footer-tagline">{{ t.site.tagline }}</p>
+      <p class="footer-note">{{ t.footer.renders_note }}</p>
+      {% include social.html %}
+    </div>
+    <div>
+      <h2 class="footer-title">{{ t.footer.services }}</h2>
+      <ul class="footer-list">
+        {% for s in t.services %}<li><a href="{{ s.url | relative_url }}">{{ s.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">{{ t.footer.explore }}</h2>
+      <ul class="footer-list">
+        {% for item in site.data.navigation %}<li><a href="{{ item[lang] | relative_url }}">{{ t.nav[item.key] }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">{{ t.footer.contact }}</h2>
+      <ul class="footer-list">
+        <li><a class="footer-phone" href="tel:{{ site.business.phone_link }}">{{ site.business.phone }}</a></li>
+        {% if site.business.email != "" %}<li><a href="mailto:{{ site.business.email }}">{{ site.business.email }}</a></li>{% endif %}
+        <li>{{ t.contact_page.hours }}</li>
+        <li>{{ city }}</li>
+      </ul>
+      {% if site.show_company and site.company.name != "" %}
+      <p class="footer-company">{{ site.company.name }}{% if site.company.eik != "" %} · {{ t.contact_page.company_eik }} {{ site.company.eik }}{% endif %}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="wrap footer-bottom">&copy; {{ 'now' | date: "%Y" }} {{ site.company.name | default: t.site.brand }}. {{ t.footer.rights }}</div>
+</footer>

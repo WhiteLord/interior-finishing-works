@@ -1,0 +1,27 @@
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="brand" href="{{ prefix | append: '/' | relative_url }}" aria-label="{{ t.site.name }}">
+      {% include logo.html %}
+      <span class="brand-text"><span class="brand-name">{{ t.site.brand }}</span><span class="brand-sub">{{ t.site.brand_sub }}</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="visually-hidden">{{ t.nav.toggle }}</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.nav.toggle }}">
+      {%- assign home_url = prefix | append: "/" -%}
+      <ul>
+        {% for item in site.data.navigation %}
+          {%- assign href = item[lang] -%}
+          {%- assign active = false -%}
+          {%- if href == page.url -%}{%- assign active = true -%}
+          {%- elsif href != home_url and page.url contains href -%}{%- assign active = true -%}{%- endif -%}
+          <li><a href="{{ href | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a></li>
+        {% endfor %}
+      </ul>
+      <div class="nav-actions">
+        <a class="lang-switch" href="{{ alt_url | relative_url }}" hreflang="{{ alt_lang }}" lang="{{ alt_lang }}" title="{{ t.switch_title }}">{% include icon.html name="translate" %}{{ t.switch_to }}</a>
+        <a class="btn btn-accent btn-sm" href="tel:{{ site.business.phone_link }}">{% include icon.html name="phone" %}<span>{{ site.business.phone }}</span></a>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,80 @@
+# Language-neutral settings. All visible text lives in _data/i18n/<lang>.yml.
+title: МЕРА
+lang: bg               # default language, served at /. English is served under /en/.
+
+# No domain yet. Set `url` to the real address once there is one (e.g. https://mera-remont.bg),
+# because canonical links, hreflang, the sitemap and the social previews are built from it.
+url: "https://example.github.io"
+baseurl: ""
+
+# ---------------------------------------------------------------------------
+# Feature flags
+# ---------------------------------------------------------------------------
+# Shows the "Цени" block (example hourly rate) on the home, services and contact pages.
+# Set to false to hide it everywhere; nothing else needs to change.
+show_pricing: true
+# Shows the company block (name, EIK, address) in the contacts page and the footer.
+show_company: false
+
+pricing:
+  currency: "€"
+  hourly_rate: 25            # TODO: example value, "по договаряне" is always shown next to it
+  visit_fee: 0               # 0 = free site visit ("безплатен оглед")
+  design_from: 150           # starting price of a 3D project; 0 hides the line
+
+# ---------------------------------------------------------------------------
+# Business details (shown on the site and in the JSON-LD for Google)
+# ---------------------------------------------------------------------------
+business:
+  phone: "+359 888 000 000"        # TODO: real number, as it should be displayed
+  phone_link: "+359888000000"      # TODO: same number, digits only, for tel:/Viber/WhatsApp links
+  email: ""                        # optional; empty = hidden
+  viber: true
+  whatsapp: true
+  city: Пловдив                    # TODO: home base, used in titles ("… в Пловдив") and schema
+  city_en: Plovdiv
+  region_en: Plovdiv Province
+  area_served: [Пловдив, Асеновград, Пазарджик, Стара Загора]   # TODO
+  hours: "Mo-Sa 08:00-19:00"       # schema.org openingHours format
+  founded: ""                      # e.g. "2012"; empty = hidden
+
+owner:
+  name: ""                         # TODO: e.g. "Иван Иванов"; empty = the "about" page uses "майсторът"
+  years: ""                        # TODO: years of experience, e.g. 15; empty hides the figure
+  photo: ""                        # e.g. /assets/images/owner.webp; empty = a 3D render is shown instead
+
+company:
+  name: ""                         # TODO: e.g. "Мера Ремонт ЕООД"
+  eik: ""
+  vat: ""
+  address: ""
+
+# Footer and contacts social links. Entries with an empty url are hidden.
+social:
+  - { name: Facebook,  icon: facebook,  url: "" }
+  - { name: Instagram, icon: instagram, url: "" }
+  - { name: TikTok,    icon: tiktok,    url: "" }
+  - { name: YouTube,   icon: youtube,   url: "" }
+  - { name: OLX,       icon: tag,       url: "" }
+  - { name: Bazar.bg,  icon: tag,       url: "" }
+
+plugins:
+  - jekyll-sitemap
+
+markdown: kramdown
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      lang: bg
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - SITE-PLAN.md
+  - marketing
+  - vendor
+  - .claude

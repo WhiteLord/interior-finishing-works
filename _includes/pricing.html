@@ -1,0 +1,29 @@
+{%- comment -%} Example prices. Hidden everywhere when site.show_pricing is false. {%- endcomment -%}
+{%- if site.show_pricing -%}
+<section class="section pricing" id="ceni" aria-labelledby="pricing-title">
+  <div class="wrap pricing-grid">
+    <div class="section-head left">
+      <p class="eyebrow">{{ t.home.pricing_title }}</p>
+      <h2 id="pricing-title">{{ t.common.negotiable | capitalize }}.</h2>
+      <p>{{ t.home.pricing_lead }}</p>
+    </div>
+    <div class="price-card">
+      <div class="price-row price-main">
+        <span class="price-label">{{ t.home.pricing_rate_label }}</span>
+        <span class="price-value">{{ t.common.from }} <strong>{{ site.pricing.hourly_rate }}&nbsp;{{ site.pricing.currency }}</strong><small>{{ t.common.per_hour }}</small></span>
+      </div>
+      <div class="price-row">
+        <span class="price-label">{{ t.home.pricing_visit }}</span>
+        <span class="price-value">{% if site.pricing.visit_fee == 0 %}<strong>{{ t.common.free }}</strong>{% else %}<strong>{{ site.pricing.visit_fee }}&nbsp;{{ site.pricing.currency }}</strong>{% endif %}</span>
+      </div>
+      {% if site.pricing.design_from > 0 %}
+      <div class="price-row">
+        <span class="price-label">{{ t.home.pricing_design }}<small>{{ t.home.pricing_design_note }}</small></span>
+        <span class="price-value">{{ t.common.from }} <strong>{{ site.pricing.design_from }}&nbsp;{{ site.pricing.currency }}</strong></span>
+      </div>
+      {% endif %}
+      <p class="price-note">{{ t.home.pricing_note }}</p>
+    </div>
+  </div>
+</section>
+{%- endif -%}

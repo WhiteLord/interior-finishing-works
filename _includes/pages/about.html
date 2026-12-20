@@ -1,0 +1,38 @@
+{%- include i18n.html -%}
+{%- assign d = t.about_page -%}
+{%- assign h1 = d.h1 -%}
+{%- if site.owner.name != "" -%}{%- assign h1 = site.owner.name -%}{%- endif -%}
+{% include page-head.html h1=h1 lead=d.lead label=t.nav.about %}
+
+<section class="section">
+  <div class="wrap split split-top">
+    <div class="split-media about-photo">
+      {% if site.owner.photo != "" %}
+        <img src="{{ site.owner.photo | relative_url }}" alt="{{ site.owner.name | default: d.h1 | escape }}" loading="lazy" width="900" height="1100">
+      {% else %}
+        {% include img.html name="office" alt=d.owner_alt sizes="(min-width: 992px) 45vw, 100vw" %}
+      {% endif %}
+      {% if site.owner.years != "" %}<div class="years"><strong>{{ site.owner.years }}+</strong><span>{{ d.years_label }}</span></div>{% endif %}
+    </div>
+    <div class="split-copy prose">
+      <h2>{{ d.story_title }}</h2>
+      {% for p in d.story %}<p>{{ p }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ d.values_title }}</h2></div>
+    <div class="offer-grid offer-grid-4">
+      {% for v in d.values %}
+      <article class="offer offer-dark">
+        <span class="step-num">0{{ forloop.index }}</span>
+        <h3>{{ v.title }}</h3>
+        <p>{{ v.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include cta.html %}

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Finds the translation of the current page (same `ref`, other language).
+  Sets alt_lang, alt_url and alt_found (false = no translation; alt_url is then the other home page).
+{%- endcomment -%}
+{%- assign alt_lang = "en" -%}
+{%- if lang == "en" -%}{%- assign alt_lang = "bg" -%}{%- endif -%}
+{%- assign alt_found = false -%}
+{%- assign alt_url = "/en/" -%}
+{%- if alt_lang == site.lang -%}{%- assign alt_url = "/" -%}{%- endif -%}
+{%- if page.ref -%}
+  {%- assign alt_doc = site.pages | where: "ref", page.ref | where: "lang", alt_lang | first -%}
+  {%- if alt_doc -%}{%- assign alt_url = alt_doc.url -%}{%- assign alt_found = true -%}{%- endif -%}
+{%- endif -%}

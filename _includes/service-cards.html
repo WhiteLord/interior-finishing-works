@@ -1,0 +1,14 @@
+{%- comment -%} Cards for every service; include.skip = key to leave out. {%- endcomment -%}
+<div class="service-grid">
+  {% for s in t.services %}{% unless s.key == include.skip %}
+  <a class="service-card" href="{{ s.url | relative_url }}">
+    <div class="service-media">{% include img.html name=s.image alt=s.title sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" %}</div>
+    <div class="service-body">
+      <span class="service-icon">{% include icon.html name=s.icon %}</span>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.short }}</p>
+      <span class="link-arrow">{{ t.common.more }}{% include icon.html name="arrow" %}</span>
+    </div>
+  </a>
+  {% endunless %}{% endfor %}
+</div>

@@ -1,0 +1,13 @@
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 id="cta-title">{{ t.home.cta_title }}</h2>
+      <p>{{ t.home.cta_text }}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-accent btn-lg" href="tel:{{ site.business.phone_link }}">{% include icon.html name="phone" %}{{ site.business.phone }}</a>
+      {% if site.business.viber %}<a class="btn btn-ghost-light" href="viber://chat?number=%2B{{ site.business.phone_link | remove: '+' }}">{% include icon.html name="chat" %}{{ t.common.viber }}</a>{% endif %}
+      {% if site.business.whatsapp %}<a class="btn btn-ghost-light" href="https://wa.me/{{ site.business.phone_link | remove: '+' }}" target="_blank" rel="noopener">{% include icon.html name="chat" %}{{ t.common.whatsapp }}</a>{% endif %}
+    </div>
+  </div>
+</section>

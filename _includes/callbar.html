@@ -1,0 +1,6 @@
+{%- comment -%} Sticky call/Viber bar on phones (hidden from 992px). {%- endcomment -%}
+<div class="callbar" role="region" aria-label="{{ t.common.call }}">
+  <a href="tel:{{ site.business.phone_link }}" class="callbar-main">{% include icon.html name="phone" %}{{ t.common.call }}</a>
+  {% if site.business.viber %}<a href="viber://chat?number=%2B{{ site.business.phone_link | remove: '+' }}" class="callbar-alt">{% include icon.html name="chat" %}{{ t.common.viber }}</a>{% endif %}
+  {% if site.business.whatsapp %}<a href="https://wa.me/{{ site.business.phone_link | remove: '+' }}" class="callbar-alt" target="_blank" rel="noopener">{% include icon.html name="chat" %}{{ t.common.whatsapp }}</a>{% endif %}
+</div>

@@ -1,0 +1,7 @@
+# Menu. `key` picks the label (nav.<key> in _data/i18n/<lang>.yml); one URL per language.
+- { key: home,     bg: /,          en: /en/ }
+- { key: design,   bg: /3d-proekt/, en: /en/3d-design/ }
+- { key: services, bg: /uslugi/,    en: /en/services/ }
+- { key: projects, bg: /obekti/,    en: /en/projects/ }
+- { key: about,    bg: /za-men/,    en: /en/about/ }
+- { key: contact,  bg: /kontakti/,  en: /en/contact/ }

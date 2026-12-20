@@ -1,0 +1,77 @@
+{%- include i18n.html -%}
+{%- assign s = t.services | where: "key", page.service | first -%}
+{%- assign sp = t.service_page -%}
+{% include page-head.html h1=s.h1 lead=s.lead label=s.title image=s.image %}
+
+<section class="section">
+  <div class="wrap service-layout">
+    <div class="prose">
+      {% for sec in s.sections %}
+      <h2>{{ sec.h }}</h2>
+      <p>{{ sec.p }}</p>
+      {% endfor %}
+    </div>
+    <aside class="includes-card">
+      <h2 class="h3">{{ sp.includes_title }}</h2>
+      <ul class="check-list">
+        {% for i in s.includes %}<li>{% include icon.html name="check" %}{{ i }}</li>{% endfor %}
+      </ul>
+      <a class="btn btn-accent" href="tel:{{ site.business.phone_link }}">{% include icon.html name="phone" %}{{ site.business.phone }}</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="wrap split">
+    <div class="split-copy">
+      <p class="eyebrow">{{ t.common.drawing }}</p>
+      <h2>{{ sp.drawing_title }}</h2>
+      <p>{{ s.drawing_alt }}</p>
+    </div>
+    <div class="split-media">
+      <button type="button" class="frame frame-paper" data-zoom="{{ s.drawing }}" data-caption="{{ s.drawing_alt | escape }}" aria-label="{{ t.common.enlarge }}">
+        {% include img.html name=s.drawing alt=s.drawing_alt sizes="(min-width: 992px) 50vw, 100vw" w=1800 h=1272 %}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ sp.gallery_title }}</h2></div>
+    <div class="mosaic mosaic-3">
+      {% for name in s.gallery %}
+        {% assign g = site.data.gallery.renders | where: "image", name | first %}
+        <button type="button" class="mosaic-item" data-zoom="{{ name }}" data-caption="{{ g[lang] | escape }}" data-group="svc">
+          {% assign cap = g[lang] %}          {% include img.html name=name alt=cap sizes="(min-width: 992px) 33vw, 100vw" %}
+          <span class="mosaic-cap">{{ g[lang] }}</span>
+        </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include pricing.html %}
+
+<section class="section section-soft">
+  <div class="wrap">
+    <div class="section-head"><h2>{{ sp.other_title }}</h2></div>
+    {% include service-cards.html skip=page.service %}
+  </div>
+</section>
+
+{% include cta.html %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": {{ s.title | jsonify }},
+  "serviceType": {{ s.title | jsonify }},
+  "description": {{ s.description | replace: "%city%", city | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "image": {{ "/assets/images/" | append: s.image | append: ".webp" | absolute_url | jsonify }},
+  "provider": { "@id": {{ "/#business" | absolute_url | jsonify }} },
+  "areaServed": {{ site.business.area_served | jsonify }}
+}
+</script>

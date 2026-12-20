@@ -1,0 +1,8 @@
+{%- assign has_social = false -%}{%- for s in site.social -%}{%- if s.url != "" -%}{%- assign has_social = true -%}{%- endif -%}{%- endfor -%}
+{%- if has_social -%}
+<div class="social">
+  {% for s in site.social %}{% if s.url != "" %}
+  <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.name }} {{ t.a11y.new_tab }}">{% include icon.html name=s.icon %}</a>
+  {% endif %}{% endfor %}
+</div>
+{%- endif -%}

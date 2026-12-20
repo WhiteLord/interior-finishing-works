@@ -1,0 +1,79 @@
+{%- include i18n.html -%}
+{%- assign d = t.design_page -%}
+{% include page-head.html h1=d.h1 lead=d.lead label=t.nav.design image="living-from-door" %}
+
+<section class="section" aria-labelledby="offer-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="offer-title">{{ d.offer_title }}</h2></div>
+    <div class="offer-grid">
+      {% for o in d.offer %}
+      <article class="offer">
+        <span class="service-icon">{% include icon.html name=o.icon %}</span>
+        <h3>{{ o.title }}</h3>
+        <p>{{ o.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="gallery-title">{{ d.gallery_title }}</h2>
+      <p>{{ d.gallery_lead }}</p>
+    </div>
+    <div class="filters" role="group" aria-label="{{ d.gallery_title }}">
+      {% for f in d.filters %}
+      <button type="button" data-filter="{{ f[0] }}" aria-pressed="{% if f[0] == 'all' %}true{% else %}false{% endif %}">{{ f[1] }}</button>
+      {% endfor %}
+    </div>
+    <div class="gallery" data-gallery>
+      {% for g in site.data.gallery.renders %}
+      <button type="button" class="gallery-item" data-room="{{ g.room }}" data-zoom="{{ g.image }}" data-caption="{{ g[lang] | escape }}" data-group="renders">
+        {% assign cap = g[lang] %}        {% include img.html name=g.image alt=cap sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" %}
+        <span class="mosaic-cap">{{ g[lang] }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" aria-labelledby="light-title">
+  <div class="wrap split">
+    <div class="split-media">
+      <button type="button" class="frame" data-zoom="{{ d.lighting_image }}" data-caption="{{ d.lighting_alt | escape }}" aria-label="{{ t.common.enlarge }}">
+        {% include img.html name=d.lighting_image alt=d.lighting_alt sizes="(min-width: 992px) 50vw, 100vw" %}
+      </button>
+    </div>
+    <div class="split-copy">
+      <p class="eyebrow">{% include icon.html name="bulb" %} {{ d.offer[3].title }}</p>
+      <h2 id="light-title">{{ d.lighting_title }}</h2>
+      <p>{{ d.lighting_text }}</p>
+      <button type="button" class="frame frame-paper" data-zoom="{{ d.lighting_drawing }}" data-caption="{{ d.lighting_drawing_alt | escape }}" aria-label="{{ t.common.enlarge }}">
+        {% include img.html name=d.lighting_drawing alt=d.lighting_drawing_alt sizes="(min-width: 992px) 40vw, 100vw" w=1800 h=1273 %}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="drawings-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{{ t.common.drawing }}</p>
+      <h2 id="drawings-title">{{ d.drawings_title }}</h2>
+      <p>{{ d.drawings_lead }}</p>
+    </div>
+    <div class="drawings">
+      {% for g in site.data.gallery.drawings %}
+      <button type="button" class="drawing" data-zoom="{{ g.image }}" data-caption="{{ g[lang] | escape }}" data-group="drawings">
+        {% assign cap = g[lang] %}        {% include img.html name=g.image alt=cap sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" w=1800 h=1272 %}
+        <span class="drawing-cap">{{ g[lang] }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include pricing.html %}
+{% include cta.html %}

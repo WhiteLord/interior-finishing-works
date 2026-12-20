@@ -1,0 +1,17 @@
+{%- comment -%}
+  Sets, for the caller:
+    lang    current language code (page.lang, falling back to site.lang)
+    t       translation dictionary (_data/i18n/<lang>.yml)
+    prefix  URL prefix: "" for Bulgarian, "/en" for English
+    city    business city in the current language (replaces %city% in texts)
+  Include at the top of every layout and page-body include.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == site.lang -%}
+  {%- assign prefix = "" -%}
+  {%- assign city = site.business.city -%}
+{%- else -%}
+  {%- assign prefix = "/" | append: lang -%}
+  {%- assign city = site.business.city_en -%}
+{%- endif -%}

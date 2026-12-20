@@ -1,0 +1,9 @@
+{%- comment -%} Inner page header: include page-head.html h1=… lead=… label=… image=… {%- endcomment -%}
+<section class="page-head{% if include.image %} has-image{% endif %}">
+  {% if include.image %}<div class="page-head-bg">{% include img.html name=include.image alt="" sizes="100vw" eager=true %}</div>{% endif %}
+  <div class="wrap">
+    {% include breadcrumb.html label=include.label %}
+    <h1>{{ include.h1 }}</h1>
+    {% if include.lead %}<p class="lead">{{ include.lead }}</p>{% endif %}
+  </div>
+</section>

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Responsive WebP image from assets/images/.
+  include img.html name="kitchen-north" alt="…" sizes="(min-width: 992px) 50vw, 100vw" eager=false class="…"
+  Every image has a full-size <name>.webp and a <name>-800.webp (drawings: -900).
+{%- endcomment -%}
+{%- assign small = "-800" -%}{%- assign big_w = 1600 -%}{%- assign small_w = 800 -%}
+{%- if include.name contains "draw-" -%}{%- assign small = "-900" -%}{%- assign big_w = 1800 -%}{%- assign small_w = 900 -%}{%- endif -%}
+{%- assign base = "/assets/images/" | append: include.name -%}
+<img src="{{ base | append: small | append: '.webp' | relative_url }}"
+     srcset="{{ base | append: small | append: '.webp' | relative_url }} {{ small_w }}w, {{ base | append: '.webp' | relative_url }} {{ big_w }}w"
+     sizes="{{ include.sizes | default: '(min-width: 992px) 50vw, 100vw' }}"
+     alt="{{ include.alt | escape }}"{% if include.class %} class="{{ include.class }}"{% endif %}
+     {% if include.eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"
+     width="{{ include.w | default: 1400 }}" height="{{ include.h | default: 1000 }}">

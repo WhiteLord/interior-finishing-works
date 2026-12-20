@@ -1,0 +1,46 @@
+{%- include i18n.html -%}
+{%- assign d = t.contact_page -%}
+{% include page-head.html h1=d.h1 lead=d.lead label=t.nav.contact %}
+
+<section class="section">
+  <div class="wrap contact-grid">
+    <div class="contact-card">
+      <p class="eyebrow">{{ d.phone_label }}</p>
+      <a class="contact-phone" href="tel:{{ site.business.phone_link }}">{{ site.business.phone }}</a>
+      <div class="contact-actions">
+        <a class="btn btn-accent" href="tel:{{ site.business.phone_link }}">{% include icon.html name="phone" %}{{ t.common.call }}</a>
+        {% if site.business.viber %}<a class="btn btn-outline" href="viber://chat?number=%2B{{ site.business.phone_link | remove: '+' }}">{% include icon.html name="chat" %}{{ t.common.viber }}</a>{% endif %}
+        {% if site.business.whatsapp %}<a class="btn btn-outline" href="https://wa.me/{{ site.business.phone_link | remove: '+' }}" target="_blank" rel="noopener">{% include icon.html name="chat" %}{{ t.common.whatsapp }}</a>{% endif %}
+      </div>
+      {% if site.business.email != "" %}<p><a href="mailto:{{ site.business.email }}">{{ site.business.email }}</a></p>{% endif %}
+      <dl class="contact-facts">
+        <dt>{{ d.hours_label }}</dt><dd>{{ d.hours }}</dd>
+        <dt>{{ d.area_label }}</dt><dd>{{ site.business.area_served | join: ", " }}</dd>
+      </dl>
+      {% include social.html %}
+    </div>
+    <div class="checklist-card">
+      <h2 class="h3">{{ d.checklist_title }}</h2>
+      <ol class="num-list">
+        {% for c in d.checklist %}<li>{{ c }}</li>{% endfor %}
+      </ol>
+      {% assign sketch_alt = t.home.steps[0].alt %}{% include img.html name="photo-sketch-kitchen" alt=sketch_alt sizes="(min-width: 992px) 40vw, 100vw" class="checklist-img" w=1200 h=1600 %}
+    </div>
+  </div>
+</section>
+
+{% if site.show_company and site.company.name != "" %}
+<section class="section section-soft">
+  <div class="wrap narrow">
+    <h2 class="h3">{{ d.company_title }}</h2>
+    <dl class="contact-facts">
+      <dt>{{ site.company.name }}</dt><dd></dd>
+      {% if site.company.eik != "" %}<dt>{{ d.company_eik }}</dt><dd>{{ site.company.eik }}</dd>{% endif %}
+      {% if site.company.vat != "" %}<dt>{{ d.company_vat }}</dt><dd>{{ site.company.vat }}</dd>{% endif %}
+      {% if site.company.address != "" %}<dt>{{ d.company_address }}</dt><dd>{{ site.company.address }}</dd>{% endif %}
+    </dl>
+  </div>
+</section>
+{% endif %}
+
+{% include pricing.html %}

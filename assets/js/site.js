@@ -52,7 +52,9 @@
   if (lb && typeof lb.showModal === 'function') {
     var img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
     var list = [], idx = 0;
-    var src = function (name) { return '/assets/images/' + name + '.webp'; };
+    // data-base = site.baseurl, e.g. "/interior-finishing-works" on GitHub Pages, "" on a custom domain
+    var base = document.body.dataset.base || '';
+    var src = function (name) { return base + '/assets/images/' + name + '.webp'; };
     var show = function (i) {
       idx = (i + list.length) % list.length;
       var el = list[idx];

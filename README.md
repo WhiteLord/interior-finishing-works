@@ -11,7 +11,36 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4567 (Bulgarian) or http://localhost:4567/en/ (English). The port is set in `_config.yml` (`port: 4567`), because Windows reserves 4000 on this machine.
+Then open http://localhost:4567/interior-finishing-works/ (Bulgarian) or http://localhost:4567/interior-finishing-works/en/ (English) – the same path as on GitHub Pages, because of `baseurl`. The port is set in `_config.yml` (`port: 4567`), because Windows reserves 4000 on this machine.
+
+## Publish on GitHub Pages
+
+The repository is `WhiteLord/interior-finishing-works`, so the site is a *project site*:
+**https://whitelord.github.io/interior-finishing-works/**
+
+1. GitHub → the repository → **Settings → Pages** → Source: **Deploy from a branch**, branch `main`, folder `/ (root)` → Save.
+2. Every push to `main` rebuilds the site in about a minute (Actions tab shows the "pages build and deployment" run).
+3. **Settings → Pages → Enforce HTTPS** stays on.
+
+What the site already does for GitHub Pages:
+- Only plugins GitHub Pages allows (`jekyll-sitemap`), and the `github-pages` gem locally, so the local build is the same Jekyll 3.10 as on GitHub.
+- Every internal link and image goes through `relative_url`/`absolute_url`, and the lightbox reads `site.baseurl` from `<body data-base>`, so nothing breaks under `/interior-finishing-works/` or on a custom domain.
+- GitHub Pages caches files for 10 minutes and you cannot set headers, so `style.css` and `site.js` get `?v=<build time>` – visitors see a new version right after a deploy.
+- `404.html` is served by GitHub for any missing page.
+- Pretty URLs (`/uslugi/remont-na-bania/`) are folders with `index.html`, which GitHub serves without redirects.
+- Social previews are JPEG 1200×630 (`assets/images/social-share.jpg`, `assets/images/og/*.jpg`); WebP is not shown by every messenger.
+- Sources that should not be published (`_brand-source/`, `.claude/`, `SITE-PLAN.md`, `marketing/`) are excluded.
+
+### Own domain (later)
+
+1. Buy the domain (e.g. `mera-remont.bg`) and point it at GitHub: an `A` record to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` for the bare domain, and a `CNAME` record `www` → `whitelord.github.io`.
+2. **Settings → Pages → Custom domain**: enter the domain (this adds a `CNAME` file to the repository), wait for the certificate, tick **Enforce HTTPS**.
+3. In `_config.yml`: `url: "https://mera-remont.bg"` and `baseurl: ""`.
+
+### Search engines
+
+- `robots.txt` only counts at the root of a host. On `whitelord.github.io/interior-finishing-works/` it is ignored, so submit the sitemap by hand: Google Search Console → add the URL-prefix property `https://whitelord.github.io/interior-finishing-works/` → Sitemaps → `sitemap.xml`. With an own domain, `robots.txt` works by itself.
+- Keep one address per page: GitHub redirects `http://` to `https://` and `/page` to `/page/`, and the canonical links point to the same addresses.
 
 ## Where to change what
 
@@ -52,7 +81,7 @@ All web images are produced by scripts, so they can be rebuilt:
 ```bash
 pip install pillow pymupdf
 python -I _brand-source/build_images.py D:/Interior   # renders, PDF drawing pages, photos -> assets/images/*.webp
-python -I _brand-source/build_brand.py                # favicons + social-share.jpg
+python -I _brand-source/build_brand.py                # favicons, social-share.jpg, og/*.jpg (service previews)
 ```
 
 `build_images.py` lists every image with its source (project folder `D:/Interior`, the PDF and page, or `_brand-source/renders/`). Photos are re-encoded without EXIF, so GPS positions never reach the site.
@@ -74,8 +103,8 @@ The renders in `_brand-source/renders/` were made from the saved cameras in `D:/
 
 ## SEO checklist after going live
 
-- Set `url` in `_config.yml` to the real domain.
-- Google Search Console: add the site, submit `/sitemap.xml`.
+- When there is an own domain: set `url` and `baseurl` in `_config.yml` (see above).
+- Google Search Console: add the site, submit `sitemap.xml`.
 - Google Business Profile with the same name, phone and city as the site.
 - Fill in the TODOs: owner story (`about_page.story`), phone, service area, social links.
 

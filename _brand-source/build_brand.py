@@ -21,6 +21,28 @@ def mark(size):
     return im
 
 
+# Images used as the social preview of the service pages (`image` of each service in the i18n files).
+OG_IMAGES = ["bath-shower", "bedroom-bed", "bath-vanity", "living-tv-wall", "workshop-desks"]
+
+
+def og_card(name):
+    """1200×630 JPEG: the render, a graphite band at the bottom with the mark and the brand."""
+    im = Image.open(IMG / f"{name}.webp").convert("RGB")
+    scale = max(1200 / im.width, 630 / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    left, top = (im.width - 1200) // 2, (im.height - 630) // 2
+    im = im.crop((left, top, left + 1200, top + 630)).convert("RGBA")
+    band = Image.new("RGBA", (1200, 110), INK + (235,))
+    im.alpha_composite(band, (0, 520))
+    im.alpha_composite(mark(64), (40, 543))
+    d = ImageDraw.Draw(im)
+    d.text((124, 538), "МЕРА", font=ImageFont.truetype(FONT_BOLD, 48), fill=WHITE)
+    d.text((290, 556), "Първо го виждате. После го правим.", font=ImageFont.truetype(FONT_REG, 30), fill=(220, 212, 202))
+    d.rectangle([0, 514, 1200, 520], fill=ACCENT)
+    (IMG / "og").mkdir(exist_ok=True)
+    im.convert("RGB").save(IMG / "og" / f"{name}.jpg", quality=84, optimize=True, progressive=True)
+
+
 def main():
     (IMG / "favicon.svg").write_text(SVG, encoding="utf-8")
     mark(32).save(IMG / "favicon-32.png")
@@ -42,7 +64,9 @@ def main():
     d.text((74, 345), "Първо го виждате. После го правим.", font=ImageFont.truetype(FONT_REG, 40), fill=(230, 223, 214))
     d.rectangle([74, 420, 134, 426], fill=ACCENT)
     d.text((74, 450), "Плочки · ламинат · бани · 3D проект", font=ImageFont.truetype(FONT_REG, 32), fill=(200, 192, 182))
-    bg.convert("RGB").save(IMG / "social-share.jpg", quality=86)
+    bg.convert("RGB").save(IMG / "social-share.jpg", quality=86, optimize=True, progressive=True)
+    for name in OG_IMAGES:
+        og_card(name)
     print("ok")
 
 

@@ -2,10 +2,16 @@
 title: МЕРА
 lang: bg               # default language, served at /. English is served under /en/.
 
-# No domain yet. Set `url` to the real address once there is one (e.g. https://mera-remont.bg),
-# because canonical links, hreflang, the sitemap and the social previews are built from it.
-url: "https://example.github.io"
-baseurl: ""
+# Address of the published site. Canonical links, hreflang, the sitemap and social previews
+# are built from `url` + `baseurl`, so they must match where GitHub Pages serves the site.
+#
+# Now: GitHub Pages project site of WhiteLord/interior-finishing-works
+#   -> https://whitelord.github.io/interior-finishing-works/
+# Later, with your own domain (e.g. mera-remont.bg):
+#   1. GitHub -> Settings -> Pages -> Custom domain: mera-remont.bg (this commits a CNAME file)
+#   2. here: url: "https://mera-remont.bg" and baseurl: ""
+url: "https://whitelord.github.io"
+baseurl: "/interior-finishing-works"
 
 # `jekyll serve` port. Windows reserves 3944–4043 here (Hyper-V/WSL), so the default 4000 fails
 # with "Permission denied - bind(2)". Check with: netsh interface ipv4 show excludedportrange protocol=tcp

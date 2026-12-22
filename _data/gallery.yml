@@ -1,9 +1,10 @@
 # Images of the 3D gallery (/3d-proekt/) and the drawings strip.
 # `image` is the file name in assets/images/ without .webp (a -800 copy must exist too, see _brand-source/build_images.py).
-# `room` is one of the filters in design_page.filters (kitchen, bath, bedroom, living, work, other).
+# `room` is one of the filters in design_page.filters (kitchen, bath, bedroom, living, other).
 renders:
   - { image: kitchen-overview,    room: kitchen, bg: "Кухня с трапезария – общ изглед",        en: "Kitchen with dining area – overview" }
   - { image: kitchen-north,       room: kitchen, bg: "Кухня – северна стена с мивката",         en: "Kitchen – north wall with the sink" }
+  - { image: kitchen-east,        room: kitchen, bg: "Кухня – плот и чекмеджета",                en: "Kitchen – worktop and drawers" }
   - { image: kitchen-from-living, room: kitchen, bg: "Кухнята, гледана от хола",                en: "The kitchen seen from the living room" }
   - { image: bath-shower,         room: bath,    bg: "Баня с душ без корито и мраморни плочки", en: "Bathroom with walk-in shower and marble tiles" }
   - { image: bath-vanity,         room: bath,    bg: "Баня – мивка, ниша с рафтове и WC",       en: "Bathroom – vanity, shelf niche and WC" }
@@ -16,12 +17,22 @@ renders:
   - { image: living-dining,       room: living,  bg: "Трапезария – вечерно осветление",         en: "Dining area – evening lighting" }
   - { image: living-from-door,    room: living,  bg: "Дневна – изглед от вратата",              en: "Living room – view from the door" }
   - { image: hall-wardrobe,       room: living,  bg: "Гардероб в нишата на антрето",            en: "Wardrobe in the hallway niche" }
-  - { image: workshop-desks,      room: work,    bg: "Работилница – работни маси",              en: "Workshop – workbenches" }
-  - { image: workshop-room,       room: work,    bg: "Работилница – общ изглед",                en: "Workshop – overview" }
-  - { image: garage-aerial,       room: work,    bg: "Гараж с работилница – вариант на разпределението", en: "Garage with workshop – layout option" }
-  - { image: laundry,             room: other,   bg: "Перално помещение с шкафове",             en: "Laundry room with cabinets" }
+  - { image: laundry,             room: other,   bg: "Перално помещение със шкафове",             en: "Laundry room with cabinets" }
   - { image: office,              room: other,   bg: "Кабинет с библиотека",                    en: "Home office with bookshelves" }
   - { image: stairs-led,          room: other,   bg: "Стълбище с LED линия",                    en: "Staircase with an LED line" }
+
+# Whole projects on /obekti/: a title, a short text and their own images (5 fill the grid evenly).
+projects:
+  - title: { bg: "Малка баня 1,56 × 1,80 м", en: "Small bathroom, 1.56 × 1.80 m" }
+    text:
+      bg: "Под 3 м², в които се побират душ, тоалетна, мивка, бойлер и лира за кърпи. Душът е на нивото на пода с линеен сифон, стените са в два тона, а тръбите са скрити зад обшивки с ревизионен отвор."
+      en: "Under 3 m² that fit a shower, toilet, washbasin, water heater and towel rail. The shower is level with the floor with a linear drain, the walls are in two tones, and the pipes are hidden behind boxing with an access panel."
+    images:
+      - { image: small-bath-entry,  bg: "Малка баня – изглед от вратата",               en: "Small bathroom – view from the door" }
+      - { image: small-bath-vanity, bg: "Малка баня – изглед от душа към мивката",      en: "Small bathroom – from the shower towards the washbasin" }
+      - { image: small-bath-shower, bg: "Душ с линеен сифон и плочки в по-тъмен тон",   en: "Shower with a linear drain and darker tiles" }
+      - { image: small-bath-sink,   bg: "Мивка и огледало с LED подсветка",             en: "Washbasin and mirror with LED lighting" }
+      - { image: small-bath-top,    bg: "Разпределение на банята – поглед отгоре",      en: "Bathroom layout – view from above" }
 
 drawings:
   - { image: draw-tiles-gf,          bg: "Схема на редене на плочки – партер, М 1:50",  en: "Tile layout plan – ground floor, 1:50" }
@@ -40,5 +51,5 @@ photos: []
 site_photos:
   - { image: photo-living-shell, bg: "Дневна – преди довършителните работи", en: "Living room – before finishing" }
   - { image: photo-stairs-shell, bg: "Стълбище – преди облицовката",         en: "Staircase – before cladding" }
-  - { image: photo-wiring,       bg: "Коридор – трасета на кабелите по проекта", en: "Corridor – cable routes following the design" }
+  - { image: photo-wiring,       bg: "Стълбище – трасета на кабелите по проекта", en: "Staircase – cable routes following the design" }
   - { image: photo-materials,    bg: "Мостри на фронтове и плот",            en: "Front and worktop samples" }

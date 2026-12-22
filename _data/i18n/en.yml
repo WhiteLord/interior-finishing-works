@@ -13,7 +13,7 @@ site:
   brand: MERA
   brand_sub: interiors · tiles · 3D
   tagline: See it first. Then we build it.
-  description: Tiling, laminate flooring, bathroom renovation and finishing works in %city%, Bulgaria – with a 3D design of the room, furniture and lighting before the work starts.
+  description: Tiling, laminate flooring, bathroom renovation and finishing works in %city%, Bulgaria. Optional 3D design of the room with tiles, furniture and lighting before the work starts.
 
 nav:
   home: Home
@@ -54,11 +54,11 @@ hero:
   title_1: Tiles, floors and bathrooms
   title_2: you see in 3D
   title_3: before the first tile.
-  lead: We build a 3D model of your room – the tile layout, the furniture, the lighting – and drawings with exact measurements. You approve it, then we build it. No surprises at the end.
+  lead: We lay tiles and laminate and renovate bathrooms. If you like, we first make a 3D model of your room – tiles, furniture, lighting – and drawings with exact measurements. You approve it, then the renovation starts.
   cta_3d: See the 3D designs
   badges:
     - 3D design of the room
-    - drawings and cut lists
+    - drawings with exact measurements
     - one craftsman, start to finish
 
 strip:
@@ -68,10 +68,10 @@ strip:
 
 home:
   services_title: What we do
-  services_lead: Our focus is floors and bathrooms. A 3D design comes with the job where it makes sense – so you know how it will look before you pay for materials.
+  services_lead: Our focus is floors and bathrooms. 3D design is a separate, optional service – with it you know how the room will look before you pay for materials.
 
   method_title: From sketch to keys
-  method_lead: Every job goes through the same four steps. That is why the finished room looks like the visualisation.
+  method_lead: This is how we work when you also order a 3D design. If you only want the renovation, we go straight from the visit to the work.
   steps:
     - title: Visit and measure
       text: We come on site, measure walls, levels and openings and photograph the installations. Your hand sketch works too.
@@ -82,11 +82,11 @@ home:
       image: kitchen-north
       alt: 3D visualisation of a kitchen with wooden fronts and a white marble floor
     - title: Drawings
-      text: Tile layout plans, wall elevations, exploded cabinets with cut lists. The trades and the workshop all work from the same measurements.
+      text: Tile layout plans, wall elevations, a furniture plan with cut lists. The tiler and your furniture maker work from the same measurements.
       image: draw-cabinet-exploded-crop
       alt: Technical drawing of an exploded two-drawer kitchen cabinet
     - title: Build
-      text: We lay, install and clean up, checking against the design at every step – and so can you.
+      text: We do the renovation – tiles, laminate, bathroom, finishing works. The furniture is made by a furniture maker of your choice, from our plan.
       image: photo-materials
       alt: Front and worktop samples chosen for the kitchen
 
@@ -105,10 +105,10 @@ home:
       after_alt: 3D visualisation of the staircase with cladding and an LED line above the skirting
 
   exploded_title: The cabinet – taken apart
-  exploded_lead: We do not stop at a pretty picture. Every cabinet gets a drawing of every panel, edge band and fitting. That is why the furniture fits the first time.
+  exploded_lead: We do not stop at a pretty picture. For every cabinet we draw each panel, edge band and fitting. We do not make furniture – you get a finished plan to give to a furniture maker of your choice.
   exploded_points:
-    - Every panel has a code, size and material – ready for the cutting shop.
-    - Fittings (hinges, runners, legs) are chosen in advance.
+    - Every panel has a code, size and material – your furniture maker can order the cutting straight from the table.
+    - Fittings (hinges, runners, legs) are listed in the plan.
     - Measurements come from the 3D model of the same room, not by eye.
   exploded_render: kitchen-east
   exploded_render_alt: 3D visualisation of the kitchen with drawers under the worktop
@@ -123,19 +123,27 @@ home:
   pricing_rate_label: Example hourly rate
   pricing_visit: Site visit and measuring
   pricing_design: 3D design of a room
-  pricing_design_note: deducted from the price if we do the work
+  pricing_design_note: separate optional service, paid independently of the renovation
+  pricing_revision: Changes to the 3D model
+  pricing_revision_note: the first one is free
+  pricing_revision_each: each further one
   pricing_note: Per-square-metre prices for tiles and laminate are given after the visit, depending on the layout, the base and the material.
 
   faq_title: Frequently asked questions
   faq:
-    - q: How much does a 3D design cost?
-      a: It depends on the size of the room and the amount of furniture. If we also do the renovation, the design fee is deducted from the total.
+    - q: Is the 3D design included in the renovation price?
+      a: No. The 3D design of a room is an additional service you can choose, and it is paid separately from the renovation work. You can order only the renovation, only the 3D design, or both.
+    - q: How much do the 3D design and changes to it cost?
+      pricing: true      # hidden when show_pricing is false
+      a: The price of the design depends on the size of the room and the amount of furniture. One change to the model is free, each further change is %revision%.
+    - q: Do you make furniture?
+      a: No, we are not furniture makers. We can draw the furniture in 3D and give you a plan with dimensions, a cut list and fittings. A furniture maker of your choice builds it from that plan.
     - q: Can I see different tiles before I choose?
-      a: Yes. In the 3D model we change the tiles, the grout, the laying direction and the lighting until you like it. You also get a layout plan with the exact number of tiles, so you do not buy extra.
+      a: Yes, if you order a 3D design. The model shows your chosen tiles, grout, laying direction and lighting in your own room. One change is free. You also get a layout plan with the exact number of tiles, so you do not buy extra.
     - q: Do you work with materials we bought ourselves?
       a: Yes. If you have not bought them yet, we give you the exact quantities from the design and tell you what to look out for.
     - q: Do you design furniture for garages or workshops?
-      a: Yes – shelving, workbenches, tool cabinets, machine layout and lighting. We can also model the garage itself if you want to compare layouts.
+      a: Yes – we draw shelving, workbenches, tool cabinets, machine layout and lighting. We can also model the garage itself. A furniture maker of your choice builds the pieces.
     - q: How long does a bathroom renovation take?
       a: Usually one to three weeks, depending on the size, the installations and the drying time of the waterproofing. You get the exact schedule with the quote.
     - q: Where do you work?
@@ -146,9 +154,20 @@ home:
 
 design_page:
   title: 3D design of rooms, tiles, furniture and lighting
-  description: 3D visualisation of a kitchen, bathroom, bedroom or garage before the renovation – tile layout, made-to-measure furniture, lighting design and technical drawings. %city%, Bulgaria.
+  description: 3D visualisation of a kitchen, bathroom, bedroom or garage before the renovation – tile layout, furniture plan, lighting design and technical drawings. %city%, Bulgaria.
   h1: 3D design – see your home before it is finished
   lead: The most expensive mistake in a renovation is the one you only see at the end. So we model your room with exact measurements and show you how it will look – from every angle, by day and by night.
+  card_title: 3D design of a room
+  card_short: A separate optional service – your room in 3D with the tiles, furniture and lighting, plus drawings for the tiler and the furniture maker.
+  terms_title: How to order
+  terms:
+    - title: A separate service
+      text: The 3D design is optional and paid independently of the renovation. You can order just the design.
+    - title: One free change
+      text: Once you have seen the model, we make one change for free. Each further change is charged.
+      text_price: Once you have seen the model, we make one change for free. Each further change is %revision%.
+    - title: We draw the furniture, we do not make it
+      text: You get a plan with dimensions, a cut list and fittings to take to a furniture maker of your choice.
   offer_title: What is included
   offer:
     - icon: grid
@@ -159,7 +178,7 @@ design_page:
       text: Where every piece goes, how much room is left to walk, open doors and drawers.
     - icon: cabinet
       title: Furniture design
-      text: Kitchens, wardrobes, walk-in closets, TV walls. Exploded drawings, cut lists and fittings – ready for the workshop.
+      text: Kitchens, wardrobes, walk-in closets, TV walls. Exploded drawings, cut lists and fittings – a plan your furniture maker builds from.
     - icon: bulb
       title: Lighting model
       text: Downlights, LED profiles, lit niches and stairs. See the room at night before the ceilings are drilled.
@@ -177,7 +196,6 @@ design_page:
     bath: Bathrooms
     bedroom: Bedrooms and closets
     living: Living rooms
-    work: Garage and workshop
     other: Other
   drawings_title: The drawings behind the picture
   drawings_lead: The visualisation is only half of it. Here are some of the documents the work on site follows.
@@ -190,9 +208,9 @@ design_page:
 
 services_page:
   title: Services – tiling, laminate, bathrooms and finishing works
-  description: Tiling, laminate flooring, full bathroom renovation, finishing works and garage fit-outs in %city%, Bulgaria. A 3D design before the work starts.
+  description: Tiling, laminate flooring, full bathroom renovation, finishing works and garage renovation in %city%, Bulgaria. Optional 3D design before the work starts.
   h1: Services
-  lead: We focus on a few things and do them all the way – with a design, a drawing and clean work.
+  lead: We focus on a few things and do them all the way. 3D design is a separate service you can add to any of them.
 
 services:
   - key: tiles
@@ -202,7 +220,7 @@ services:
     title: Tiling
     short: Floor and wall tiles, large 60×120 formats, mosaic. With a layout plan – no slivers under 1/3 at the doorways.
     seo_title: Tiling in %city% – with a tile layout plan
-    description: Floor and wall tiling, large-format porcelain 60×120 and 120×120 in %city%, Bulgaria. Layout plan, exact quantities and a 3D visualisation before we start.
+    description: Floor and wall tiling, large-format porcelain 60×120 and 120×120 in %city%, Bulgaria. Layout plan and exact quantities, with an optional 3D visualisation.
     h1: Tiling
     lead: Tiles are the most visible part of a renovation – and the hardest to fix. So we draw the layout first and lay second.
     sections:
@@ -211,7 +229,7 @@ services:
       - h: Exact quantities
         p: The plan gives the exact number of tiles plus a cutting reserve. You buy what you need, from one batch.
       - h: Seen in 3D
-        p: We swap tiles in the model until you are sure. See marble, wood grain or concrete in your actual room and light.
+        p: If you also order a 3D design, you see the tiles before you buy them – marble, wood grain or concrete in your actual room and light.
     includes:
       - Preparing and levelling the base
       - Waterproofing in wet rooms
@@ -229,14 +247,14 @@ services:
     title: Laminate flooring
     short: Laminate, vinyl/SPC and engineered wood, with underlay, skirting and clean transitions to tiles.
     seo_title: Laminate and vinyl flooring in %city%
-    description: Laminate, SPC/vinyl and engineered wood flooring in %city%, Bulgaria – levelling, underlay, skirting and threshold transitions. 3D visualisation of the floor.
+    description: Laminate, SPC/vinyl and engineered wood flooring in %city%, Bulgaria – levelling, underlay, skirting and threshold transitions. Optional 3D visualisation of the floor.
     h1: Laminate flooring
     lead: A good laminate floor does not creak, separate or show joints at the threshold. All of that is decided before the first board.
     sections:
       - h: The base decides everything
         p: We check the flatness, moisture and firmness of the base and level it where needed – so the floor does not move underfoot.
       - h: Direction and transitions
-        p: In the 3D model we choose the laying direction against the light and the corridors. Transitions to tiles and thresholds are solved on the drawing.
+        p: We choose the laying direction against the light and the corridors, and solve thresholds and transitions to tiles in advance. With a 3D design you also see how it will look.
       - h: Finishing
         p: Skirting, profiles, cuts around frames and pipes – clean, without silicone where it does not belong.
     includes:
@@ -253,24 +271,24 @@ services:
     icon: drop
     image: bath-vanity
     title: Bathroom renovation
-    short: Turnkey bathrooms – waterproofing, tiles, concealed cisterns, niches, furniture and lighting. In 3D first.
-    seo_title: Turnkey bathroom renovation in %city% – with a 3D design
-    description: Full bathroom renovation in %city%, Bulgaria – waterproofing, tiles, walk-in shower, wall-hung WC, niches, cabinets and lighting. A 3D design before we start.
+    short: Turnkey bathrooms – waterproofing, tiles, concealed cisterns, niches and lighting. In 3D first, if you like.
+    seo_title: Turnkey bathroom renovation in %city% – 3D design optional
+    description: Full bathroom renovation in %city%, Bulgaria – waterproofing, tiles, walk-in shower, wall-hung WC, niches and lighting. Optional 3D design before we start.
     h1: Bathroom renovation
     lead: A bathroom is a small room with many decisions per square metre. The 3D design shows where the niche goes, how the joints meet the drain and whether the mirror cabinet opens freely.
     sections:
       - h: Everything in one place
-        p: Waterproofing, plumbing points, tiles, furniture and lighting – coordinated in one design, with no "not my job".
+        p: Waterproofing, plumbing points, tiles, sanitaryware and lighting – from one contractor, with no "not my job".
       - h: Niches and shelves that follow the tile
         p: Niches and shelves are designed on the tile module, so no thin strips are cut.
-      - h: Furniture and mirror cabinets
-        p: We also design the vanity units, mirror cabinets and lit shelves.
+      - h: A plan for the furniture
+        p: We do not make furniture, but as part of the 3D design we can draw the vanity unit, mirror cabinet and shelves. You order them from a furniture maker with the plan.
     includes:
       - Strip-out and removal
       - Waterproofing and falls to the drain
       - Tiles, niches, walk-in shower
       - Concealed cisterns and sanitaryware
-      - Bathroom furniture and lighting
+      - Lighting
     drawing: draw-closet-light
     drawing_alt: Drawing of niche lighting with an LED profile
     gallery: [bath-vanity, bath-window, laundry]
@@ -278,55 +296,50 @@ services:
   - key: finishing
     url: /en/services/finishing-works/
     icon: ruler
-    image: living-tv-wall
-    title: Finishing works and furniture
-    short: Plastering, painting, suspended ceilings, built-in furniture and TV walls. Designed and built together with the floor.
-    seo_title: Finishing works and made-to-measure furniture in %city%
-    description: Finishing works in %city%, Bulgaria – plastering, painting, drywall, suspended ceilings with lighting, kitchens, wardrobes and TV walls built to a 3D design.
-    h1: Finishing works and made-to-measure furniture
-    lead: Floor, walls, furniture and light are one whole. Designed together, there is no cabinet that "does not fit" and no socket behind the wardrobe.
+    image: living-from-door
+    title: Finishing works
+    short: Plastering, painting, drywall, suspended ceilings and lighting – planned around the floor and the furniture to come.
+    seo_title: Finishing works in %city% – plastering, painting, ceilings
+    description: Finishing works in %city%, Bulgaria – plastering, painting, drywall, suspended ceilings and LED lighting. Optional 3D design and furniture plan.
+    h1: Finishing works
+    lead: Walls, ceilings and lighting come before the furniture but have to allow for it. So we also think about what comes after us.
     sections:
-      - h: Made-to-measure furniture
-        p: Kitchens, wardrobes, walk-in closets and TV walls – with exploded drawings, cut lists and fittings. Measurements come from the room model.
-      - h: Ceilings and lighting
-        p: Suspended ceilings, LED coves, downlights – designed in 3D so you can see the room at night.
       - h: Walls
         p: Plastering, paint, decorative slats and cladding, planned around the furniture and switches.
+      - h: Ceilings and lighting
+        p: Suspended ceilings, LED coves, downlights. With a 3D design you see the room at night before the ceiling is drilled.
+      - h: A plan for the furniture
+        p: We do not make furniture. If you like, we draw it as part of the 3D design – with dimensions, a cut list and fittings – and you order it from a furniture maker of your choice.
     includes:
       - Plastering and painting
       - Drywall and suspended ceilings
-      - Kitchens, wardrobes, walk-in closets to a design
-      - TV walls and decorative slats
+      - Decorative slats and cladding
       - LED lighting
-    drawing: draw-wardrobe-exploded
-    drawing_alt: Exploded view of a hallway wardrobe with the parts table
-    gallery: [living-tv-wall, hall-wardrobe, bedroom-closet]
+    drawing: draw-stairs-led
+    drawing_alt: Drawing of an LED line above the skirting of a staircase
+    gallery: [living-from-door, living-dining, stairs-led]
 
   - key: garage
     url: /en/services/garages-and-workshops/
     icon: garage
-    image: workshop-desks
     title: Garages and workshops
-    short: Floors, shelving, workbenches and lighting for garages and workshops – with a 3D layout of the space.
-    seo_title: Garage and workshop renovation and fit-out in %city%
-    description: 3D layout, flooring, shelving, workbenches and lighting for a garage or workshop in %city%, Bulgaria. See the space before you arrange it.
+    short: Floors, walls and lighting for garages and workshops. Optional 3D layout with the shelving, benches and machines.
+    seo_title: Garage and workshop renovation in %city%
+    description: Flooring, walls and lighting for a garage or workshop in %city%, Bulgaria. Optional 3D layout and drawings of shelving and workbenches.
     h1: Garages and workshops
-    lead: In a garage every centimetre is room for a car, a machine or a shelf. We model the space so you see what fits where – and how you walk around it.
+    lead: In a garage every centimetre is room for a car, a machine or a shelf. With a 3D design you see what fits where – and how you walk around it.
     sections:
       - h: Layout options
-        p: We prepare several options – different shelf depths, room for a car or a work zone – and you compare them side by side.
+        p: In the 3D design we arrange the shelving, the car space and the work zone, so you choose the layout before the work starts.
       - h: A floor that lasts
         p: Heavy-duty tiles, falls to the drainage, thresholds. The floor is designed for what will stand on it.
       - h: Light to work by
         p: Task lighting and sockets are planned around the benches and machines, not the other way round.
     includes:
-      - 3D layout of a garage or workshop
       - Flooring and drainage
-      - Shelving, workbenches, tool cabinets
+      - Walls and paint
       - Task lighting and sockets
-    drawing: draw-garage-plan
-    drawing_alt: Plan of a garage with a workshop and a bathroom, layout option
-    gallery: [workshop-desks, workshop-room, garage-aerial]
+      - Optional 3D layout and drawings of shelving and benches
 
 service_page:
   includes_title: What is included
@@ -336,9 +349,9 @@ service_page:
 
 projects_page:
   title: Projects – site photos and 3D designs
-  description: Photos from finished jobs and 3D designs – tiles, laminate, bathrooms, kitchens and furniture in %city% and the region.
+  description: Photos from finished jobs and 3D designs of bathrooms, kitchens, bedrooms and workshops in %city% and the region.
   h1: Projects
-  lead: Photos from our sites – from bare walls to the finished room – and the 3D designs they were built from.
+  lead: Photos from our sites – from bare walls to the finished room – and 3D designs of rooms.
   photos_title: Site photos
   photos_empty: Photos of finished jobs are coming soon. Meanwhile – this is where we start from.
   renders_title: 3D designs
@@ -359,9 +372,9 @@ about_page:
     - title: Measured, not guessed
       text: Everything starts with measuring on site. The model and the drawings are in millimetres.
     - title: Seen before paid
-      text: You approve the 3D design before materials are bought and demolition starts.
+      text: If you order a 3D design, you approve it before materials are bought and demolition starts.
     - title: One person responsible
-      text: One person answers for the design and the build – no blame passed between crews.
+      text: One person answers for the whole renovation – no blame passed between crews.
     - title: Clean after us
       text: The site is cleaned every day, not just at the end.
   owner_alt: 3D visualisation of a home office with a desk and bookshelves

@@ -22,7 +22,7 @@ def mark(size):
 
 
 # Images used as the social preview of the service pages (`image` of each service in the i18n files).
-OG_IMAGES = ["bath-shower", "bedroom-bed", "bath-vanity", "living-tv-wall", "workshop-desks"]
+OG_IMAGES = ["bath-shower", "bedroom-bed", "bath-vanity", "living-from-door"]
 
 
 def og_card(name):

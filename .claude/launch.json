@@ -4,8 +4,8 @@
     {
       "name": "jekyll",
       "runtimeExecutable": "cmd",
-      "runtimeArgs": ["/c", "cd /d D:\\interior-finishing-works && bundle exec jekyll serve --port 4567 --no-watch"],
-      "port": 4567, "autoPort": false
+      "runtimeArgs": ["/c", "cd /d D:\\interior-finishing-works && bundle exec jekyll serve --port %PORT% --no-watch"],
+      "port": 4567, "autoPort": true
     }
   ]
 }

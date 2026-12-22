@@ -13,9 +13,10 @@ lang: bg               # default language, served at /. English is served under 
 url: "https://whitelord.github.io"
 baseurl: "/interior-finishing-works"
 
-# `jekyll serve` port. Windows reserves 3944–4043 here (Hyper-V/WSL), so the default 4000 fails
-# with "Permission denied - bind(2)". Check with: netsh interface ipv4 show excludedportrange protocol=tcp
-port: 4567
+# `jekyll serve` port. Hyper-V/WSL on this machine reserves random blocks of ports from 1024 up and
+# changes them at every restart (4000 and 4567 both failed with "Permission denied - bind(2)").
+# Ports below 1024 are never in those blocks. See: netsh interface ipv4 show excludedportrange protocol=tcp
+port: 880
 
 # ---------------------------------------------------------------------------
 # Feature flags
@@ -30,7 +31,8 @@ pricing:
   currency: "€"
   hourly_rate: 25            # TODO: example value, "по договаряне" is always shown next to it
   visit_fee: 0               # 0 = free site visit ("безплатен оглед")
-  design_from: 150           # starting price of a 3D project; 0 hides the line
+  design_from: 150           # TODO: example starting price of a 3D project (a separate service); 0 hides the line
+  design_revision_fee: 10    # each change to the 3D model after the first free one
 
 # ---------------------------------------------------------------------------
 # Business details (shown on the site and in the JSON-LD for Google)

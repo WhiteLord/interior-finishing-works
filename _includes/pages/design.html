@@ -17,6 +17,23 @@
   </div>
 </section>
 
+<section class="section section-dark" aria-labelledby="terms-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="terms-title">{{ d.terms_title }}</h2></div>
+    {% assign revision = site.pricing.design_revision_fee | append: " " | append: site.pricing.currency %}
+    <div class="offer-grid">
+      {% for o in d.terms %}
+      {% assign text = o.text %}{% if site.show_pricing and o.text_price %}{% assign text = o.text_price | replace: "%revision%", revision %}{% endif %}
+      <article class="offer offer-dark">
+        <span class="step-num">0{{ forloop.index }}</span>
+        <h3>{{ o.title }}</h3>
+        <p>{{ text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="section section-soft" aria-labelledby="gallery-title">
   <div class="wrap">
     <div class="section-head">

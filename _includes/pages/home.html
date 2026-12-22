@@ -124,7 +124,7 @@
       <p>{{ h.rooms_lead }}</p>
     </div>
     <div class="mosaic">
-      {% assign picks = "bedroom-bed,bath-vanity,living-tv-wall,bedroom-closet,workshop-desks,laundry" | split: "," %}
+      {% assign picks = "bedroom-bed,bath-vanity,living-tv-wall,bedroom-closet,kids-room,laundry" | split: "," %}
       {% for name in picks %}
         {% assign g = site.data.gallery.renders | where: "image", name | first %}
         <button type="button" class="mosaic-item" data-zoom="{{ name }}" data-caption="{{ g[lang] | escape }}" data-group="rooms">

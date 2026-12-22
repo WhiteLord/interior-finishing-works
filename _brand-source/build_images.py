@@ -1,7 +1,8 @@
 """Builds the site's web images (WebP) from the project folder and the Blender renders.
 
 Usage (from the repo root):
-    python -I _brand-source/build_images.py D:/Interior
+    python -I _brand-source/build_images.py D:/Interior                  # everything
+    python -I _brand-source/build_images.py D:/Interior small-bath-top   # only the named images
 
 - Renders made from the Blender file go in _brand-source/renders/ (see README, "Нови рендери").
 - Pages of the technical PDFs are rasterised with PyMuPDF.
@@ -17,6 +18,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("D:/Interior")
+ONLY = set(sys.argv[2:])
 RENDERS = ROOT / "_brand-source" / "renders"
 OUT = ROOT / "assets" / "images"
 
@@ -39,12 +41,15 @@ RENDER_IMAGES = {
     "bath-vanity": "R:bath_gf_vanity.png",
     "bath-window": "R:bath_1f_from_window.png",
     "laundry": "R:laundry_from_door.png",
-    "workshop-desks": "R:workshop_desks.png",
-    "workshop-room": "R:workshop_from_door.png",
     "office": "R:office.png",
     "kids-room": "R:kids_from_door.png",
     "stairs-led": "R:tiles_gf.png",
-    "garage-aerial": "R:garage_aerial.png",
+    # Small bathroom, Blender/Banya-panaira.blend (Cycles)
+    "small-bath-entry": "R:small_bath_entry.png",
+    "small-bath-vanity": "R:small_bath_vanity.png",
+    "small-bath-shower": "R:small_bath_shower.png",
+    "small-bath-sink": "R:small_bath_sink.png",
+    "small-bath-top": "R:small_bath_top.png",
 }
 
 # id: (pdf, page number from 1, crop box in PDF points or None)
@@ -58,7 +63,6 @@ PDF_PAGES = {
     "draw-tiles-room": ("Plochki_tehnichesko/Plochki_shema_redene.pdf", 5, None),
     "draw-stairs-led": ("Stalbishte_tehnichesko/Stalbishte_LED_liniya.pdf", 3, None),
     "draw-closet-light": ("Spalnya_master/Dreshnik_osvetlenie.pdf", 1, None),
-    "draw-garage-plan": ("Blender/Garage_Workshop_Bath_plan.pdf", 1, None),
 }
 
 PHOTOS = {
@@ -71,6 +75,8 @@ PHOTOS = {
 
 
 def save(im: Image.Image, name: str, widths=(1600, 800), quality=80):
+    if im.mode == "RGBA":  # transparent renders (cut-away views) go on the site's "bone" colour
+        im = Image.alpha_composite(Image.new("RGBA", im.size, (235, 228, 216, 255)), im)
     im = im.convert("RGB")
     for w in widths:
         copy = im.copy()
@@ -84,13 +90,19 @@ def save(im: Image.Image, name: str, widths=(1600, 800), quality=80):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, rel in RENDER_IMAGES.items():
+        if ONLY and name not in ONLY:
+            continue
         path = RENDERS / rel[2:] if rel.startswith("R:") else SRC / rel
         save(Image.open(path), name)
     for name, (pdf, page, clip) in PDF_PAGES.items():
+        if ONLY and name not in ONLY:
+            continue
         pg = pymupdf.open(SRC / pdf)[page - 1]
         pix = pg.get_pixmap(dpi=170, clip=pymupdf.Rect(*clip) if clip else None)
         save(Image.open(io.BytesIO(pix.tobytes("png"))), name, widths=(1800, 900), quality=86)
     for name, rel in PHOTOS.items():
+        if ONLY and name not in ONLY:
+            continue
         # exif_transpose applies the rotation; saving without exif= drops all metadata (GPS included).
         im = ImageOps.exif_transpose(Image.open(SRC / rel))
         save(im, name)

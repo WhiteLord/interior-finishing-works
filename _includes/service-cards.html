@@ -2,7 +2,7 @@
 <div class="service-grid">
   {% for s in t.services %}{% unless s.key == include.skip %}
   <a class="service-card" href="{{ s.url | relative_url }}">
-    <div class="service-media">{% include img.html name=s.image alt=s.title sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" %}</div>
+    <div class="service-media{% unless s.image %} service-media-empty{% endunless %}">{% if s.image %}{% include img.html name=s.image alt=s.title sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" %}{% else %}{% include icon.html name=s.icon %}{% endif %}</div>
     <div class="service-body">
       <span class="service-icon">{% include icon.html name=s.icon %}</span>
       <h3>{{ s.title }}</h3>
@@ -11,4 +11,14 @@
     </div>
   </a>
   {% endunless %}{% endfor %}
+  {%- comment -%} The 3D design is a separate paid service with its own page. {%- endcomment -%}
+  <a class="service-card" href="{{ site.data.navigation[1][lang] | relative_url }}">
+    <div class="service-media">{% assign card_title = t.design_page.card_title %}{% include img.html name="kitchen-overview" alt=card_title sizes="(min-width: 992px) 33vw, (min-width: 640px) 50vw, 100vw" %}</div>
+    <div class="service-body">
+      <span class="service-icon">{% include icon.html name="cabinet" %}</span>
+      <h3>{{ t.design_page.card_title }}</h3>
+      <p>{{ t.design_page.card_short }}</p>
+      <span class="link-arrow">{{ t.common.more }}{% include icon.html name="arrow" %}</span>
+    </div>
+  </a>
 </div>

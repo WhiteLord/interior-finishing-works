@@ -21,6 +21,7 @@
   </div>
 </section>
 
+{% if s.drawing %}
 <section class="section section-soft">
   <div class="wrap split">
     <div class="split-copy">
@@ -36,6 +37,8 @@
   </div>
 </section>
 
+{% endif %}
+{% if s.gallery %}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2>{{ sp.gallery_title }}</h2></div>
@@ -51,6 +54,7 @@
   </div>
 </section>
 
+{% endif %}
 {% include pricing.html %}
 
 <section class="section section-soft">
@@ -70,7 +74,7 @@
   "serviceType": {{ s.title | jsonify }},
   "description": {{ s.description | replace: "%city%", city | jsonify }},
   "url": {{ page.url | absolute_url | jsonify }},
-  "image": {{ "/assets/images/" | append: s.image | append: ".webp" | absolute_url | jsonify }},
+  {% if s.image %}"image": {{ "/assets/images/" | append: s.image | append: ".webp" | absolute_url | jsonify }},{% endif %}
   "provider": { "@id": {{ "/#business" | absolute_url | jsonify }} },
   "areaServed": {{ site.business.area_served | jsonify }}
 }

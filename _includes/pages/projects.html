@@ -23,6 +23,24 @@
 <section class="section section-soft">
   <div class="wrap">
     <div class="section-head left"><h2>{{ d.renders_title }}</h2></div>
+    {% for p in site.data.gallery.projects %}
+    {% assign group = "project-" | append: forloop.index %}
+    <article class="project">
+      <div class="project-head">
+        <h3>{{ p.title[lang] }}</h3>
+        <p>{{ p.text[lang] }}</p>
+      </div>
+      <div class="gallery gallery-project">
+        {% for g in p.images %}
+        {% assign cap = g[lang] %}
+        <button type="button" class="gallery-item" data-zoom="{{ g.image }}" data-caption="{{ cap | escape }}" data-group="{{ group }}">
+          {% include img.html name=g.image alt=cap sizes="(min-width: 992px) 50vw, (min-width: 640px) 50vw, 100vw" w=1600 h=1143 %}
+          <span class="mosaic-cap">{{ cap }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </article>
+    {% endfor %}
     <div class="gallery">
       {% for g in site.data.gallery.renders %}
       <button type="button" class="gallery-item" data-zoom="{{ g.image }}" data-caption="{{ g[lang] | escape }}" data-group="renders">

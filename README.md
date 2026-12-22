@@ -11,7 +11,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4567/interior-finishing-works/ (Bulgarian) or http://localhost:4567/interior-finishing-works/en/ (English) – the same path as on GitHub Pages, because of `baseurl`. The port is set in `_config.yml` (`port: 4567`), because Windows reserves 4000 on this machine.
+Then open http://localhost:880/interior-finishing-works/ (Bulgarian) or http://localhost:880/interior-finishing-works/en/ (English) – the same path as on GitHub Pages, because of `baseurl`. The port is set in `_config.yml` (`port: 880`): Windows reserves changing blocks of ports above 1024 on this machine.
 
 ## Publish on GitHub Pages
 
@@ -89,6 +89,10 @@ python -I _brand-source/build_brand.py                # favicons, social-share.j
 ### New renders from Blender
 
 The renders in `_brand-source/renders/` were made from the saved cameras in `D:/Interior/Blender/Stairs_v02.blend` (EEVEE, 1400×1000), e.g. `CAM_Bath_FromDoor`, `CAM_BathGF_Vanity`, `CAM_Wet_FromDoor`, `CAM_WS_Desks`, `CAM_1F_Office`, `CAM_B2_FromDoor`, `CAM_Tiles_GF`, `CAM_GW_Aerial`, `CAM_TVWall_Oblique`. To add one: render the camera to `_brand-source/renders/<name>.png`, add it to `RENDER_IMAGES` in `build_images.py`, run the script, and add an entry to `_data/gallery.yml`.
+
+### Adding a whole project
+
+`projects:` in `_data/gallery.yml` holds projects shown as their own block on `/obekti/` (title, text, images). The small bathroom was rendered from `D:/Interior/Blender/Banya-panaira.blend` with Cycles (1600×1143, 128 samples, exposure -0.35). To build only some images, name them: `python -I _brand-source/build_images.py D:/Interior small-bath-entry small-bath-top`.
 
 ### Adding photos of finished jobs
 
